@@ -1,0 +1,2 @@
+# Videos are Git LFS (~2.5GB) and exceed Vercel deploy limits; production loads them from GitHub.
+video/*.mp4

@@ -22,4 +22,10 @@ git clone https://github.com/pryzenxx/Client-Portfolio-Canonigo.git
 
 ## Live site
 
-Open `index.html` in a browser, or deploy via GitHub Pages.
+Open `index.html` in a browser, or deploy via [Vercel](https://vercel.com) / GitHub Pages.
+
+### Vercel notes
+
+- **Certificates** — the folder is `Certificates` (capital C). URLs must match exactly on Linux hosts.
+- **Videos** — MP4s are stored with Git LFS (~2.5GB). They are excluded from the Vercel upload (see `.vercelignore`) and streamed from GitHub on the live site. For local preview, open the site from this folder so relative `video/` paths work.
+- Optional: enable **Git LFS** under Project → Settings → Git if you want MP4s bundled on Vercel instead (may hit deployment size limits on the Hobby plan).
