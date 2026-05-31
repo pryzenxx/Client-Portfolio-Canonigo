@@ -296,6 +296,13 @@
   .mobile-menu a:hover { color: var(--pink); }
   .close-menu { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; color: var(--white); font-size: 1.8rem; cursor: none; }
 
+  @media (max-width: 900px), (hover: none), (pointer: coarse) {
+    .cursor, .cursor-follower { display: none !important; }
+    body { cursor: auto !important; }
+    .btn-primary, .btn-outline, .hamburger, .tab-btn, .project-card, .gallery-view,
+    .media-modal__close, .back-to-top, .close-menu { cursor: pointer !important; }
+  }
+
   @media (max-width: 900px) {
     #home { grid-template-columns: 1fr; text-align: center; padding-top: 100px; }
     .hero-visual { display: none; }
@@ -594,23 +601,73 @@
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">Mariah<span>.</span></div>
-  <div class="footer-copy">© 2025 Mariah Elizabeth Canonigo. Created by <span class="footer-heart">Pryzen</span></div>
+  <div class="footer-copy">© <span id="footer-year">2026</span> Mariah Elizabeth Canonigo. Created by <span class="footer-heart">Pryzen</span></div>
   <div class="footer-copy">VA · Video Editor · Graphic Designer</div>
 </footer>
 
 <script id="portfolio-data" type="application/json">{"certificates":[{"file":"CHATBOT AUTOMATION.png","title":"Chatbot Automation","issuer":"Certification","year":"2025","badge":"Certified"},{"file":"FB Ads Course.png","title":"Facebook Ads Course","issuer":"Certification","year":"2025","badge":"Certified"},{"file":"FUNNEL BUILDING.png","title":"Funnel Building","issuer":"Certification","year":"2025","badge":"Certified"},{"file":"ONLINE AUTOMATION.png","title":"Online Automation","issuer":"Certification","year":"2025","badge":"Certified"},{"file":"TIKTOK ADS.png","title":"TikTok Ads","issuer":"Certification","year":"2025","badge":"Certified"},{"file":"YOUTUBE ADS.png","title":"YouTube Ads","issuer":"Certification","year":"2025","badge":"Certified"}],"video":[{"file":"Vid 1.mp4","title":"Video Project 1","desc":"Video editing sample.","type":"Video Edit","tags":["Premiere Pro","Edit"]},{"file":"lv_0_20260526001342.mp4","title":"Project Reel","desc":"Video editing sample.","type":"Video Edit","tags":["CapCut","Reel"]},{"file":"received_1059356172595070.mp4","title":"Client Video 1","desc":"Video editing sample.","type":"Social Media","tags":["Short Form","Edit"]},{"file":"received_1059407185507966.mp4","title":"Client Video 2","desc":"Video editing sample.","type":"Social Media","tags":["Short Form","Edit"]},{"file":"received_1090226039175216.mp4","title":"Client Video 3","desc":"Video editing sample.","type":"Social Media","tags":["Short Form","Edit"]},{"file":"received_1107617767455217.mp4","title":"Client Video 4","desc":"Video editing sample.","type":"Social Media","tags":["Short Form","Edit"]},{"file":"received_1140631537479509.mp4","title":"Client Video 5","desc":"Video editing sample.","type":"Social Media","tags":["Short Form","Edit"]},{"file":"received_1977077756048933.mp4","title":"Client Video 6","desc":"Video editing sample.","type":"Social Media","tags":["Short Form","Edit"]},{"file":"received_1985482421963283.mp4","title":"Client Video 7","desc":"Video editing sample.","type":"Social Media","tags":["Short Form","Edit"]},{"file":"received_574063251842858.mp4","title":"Client Video 8","desc":"Video editing sample.","type":"Social Media","tags":["Short Form","Edit"]},{"file":"received_589111016788150.mp4","title":"Client Video 9","desc":"Video editing sample.","type":"Social Media","tags":["Short Form","Edit"]},{"file":"received_973819488124817.mp4","title":"Client Video 10","desc":"Video editing sample.","type":"Social Media","tags":["Short Form","Edit"]},{"file":"Revised 7 Cheap Used EVs Everyone IGNORES in the UK (But They're Absolute GOLDMINES!) .mp4","title":"YouTube Long-Form Edit","desc":"Long-form YouTube video edit.","type":"YouTube","tags":["YouTube","Long Form"]}],"design":[{"file":"Ashes Echoes One Night Concert - Made with PosterMyWall.jpg","title":"Ashes Echoes Concert Poster","desc":"Event poster design.","type":"Print Design","tags":["Poster","Event"]},{"file":"Black Futuristic Graduation Celebration Facebook Shared Image Video - Made with PosterMyWall.jpg","title":"Graduation Celebration","desc":"Social media graphic design.","type":"Social Media","tags":["Facebook","Graduation"]},{"file":"Black Maximalist Bonfire Night A5 - Made with PosterMyWall.jpg","title":"Bonfire Night A5 Flyer","desc":"Print flyer design.","type":"Print Design","tags":["Flyer","A5"]},{"file":"Certificate of appreciation - Made with PosterMyWall.png","title":"Certificate of Appreciation","desc":"Certificate layout design.","type":"Print Design","tags":["Certificate","Layout"]},{"file":"FB_IMG_1780147358094.jpg","title":"Social Graphic","desc":"Social media design.","type":"Social Media","tags":["Social","Graphic"]},{"file":"Graduation Gala - Made with PosterMyWall.jpg","title":"Graduation Gala","desc":"Event poster design.","type":"Print Design","tags":["Poster","Gala"]},{"file":"received_1320081019307771.webp","title":"Design Work 1","desc":"Graphic design sample.","type":"Social Media","tags":["Design","Visual"]},{"file":"received_1739819293496621.webp","title":"Design Work 2","desc":"Graphic design sample.","type":"Social Media","tags":["Design","Visual"]},{"file":"received_507826968747919.webp","title":"Design Work 3","desc":"Graphic design sample.","type":"Social Media","tags":["Design","Visual"]},{"file":"Red Gradient Welcome Message Digital Display Video - Made with PosterMyWall.jpg","title":"Welcome Message Display","desc":"Digital display design.","type":"Digital","tags":["Display","Welcome"]},{"file":"Set-of-company-logo-design-ideas-999x999 (1).jpg","title":"Company Logo Ideas","desc":"Logo design exploration.","type":"Branding","tags":["Logo","Branding"]},{"file":"Sports youtube cover thumbnail - Made with PosterMyWall.jpg","title":"YouTube Thumbnail","desc":"YouTube cover thumbnail design.","type":"YouTube","tags":["Thumbnail","Sports"]},{"file":"White Professional Identity Card Poster - Made with PosterMyWall.jpg","title":"Identity Card Poster","desc":"Professional poster design.","type":"Print Design","tags":["Poster","Identity"]}]}</script>
 <script>
-  // Custom cursor
+  const footerYear = document.getElementById('footer-year');
+  if (footerYear) footerYear.textContent = Math.max(2026, new Date().getFullYear());
+
+  const customCursorMq = window.matchMedia('(hover: hover) and (pointer: fine)');
   const cursor = document.getElementById('cursor');
   const follower = document.getElementById('cursorFollower');
   let mx = 0, my = 0, fx = 0, fy = 0;
-  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx+'px'; cursor.style.top = my+'px'; });
-  function animFollower() { fx += (mx - fx) * 0.12; fy += (my - fy) * 0.12; follower.style.left = fx+'px'; follower.style.top = fy+'px'; requestAnimationFrame(animFollower); }
-  animFollower();
-  document.querySelectorAll('a,button,.project-card,.cert-card,.service-item,.contact-channel-card,.social-card,.back-to-top').forEach(el => {
-    el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1.8)'; follower.style.opacity = '0.8'; });
-    el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; follower.style.opacity = '0.5'; });
+
+  function setCustomCursorActive(active) {
+    document.body.classList.toggle('custom-cursor-on', active);
+    if (cursor) cursor.style.display = active ? '' : 'none';
+    if (follower) follower.style.display = active ? '' : 'none';
+  }
+
+  function bindCustomCursorHover(root) {
+    if (!customCursorMq.matches || !cursor || !follower) return;
+    root.querySelectorAll('a,button,.project-card,.cert-card,.gallery-view,.service-item,.contact-channel-card,.social-card,.media-modal__close,.back-to-top').forEach(el => {
+      el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1.8)'; follower.style.opacity = '0.8'; });
+      el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; follower.style.opacity = '0.5'; });
+    });
+  }
+
+  function startCustomCursor() {
+    if (!customCursorMq.matches || !cursor || !follower) {
+      setCustomCursorActive(false);
+      return;
+    }
+    setCustomCursorActive(true);
+    document.addEventListener('mousemove', onCursorMove);
+    animFollower();
+    bindCustomCursorHover(document);
+  }
+
+  function onCursorMove(e) {
+    mx = e.clientX;
+    my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  }
+
+  function animFollower() {
+    if (!customCursorMq.matches || !follower) return;
+    fx += (mx - fx) * 0.12;
+    fy += (my - fy) * 0.12;
+    follower.style.left = fx + 'px';
+    follower.style.top = fy + 'px';
+    requestAnimationFrame(animFollower);
+  }
+
+  function stopCustomCursor() {
+    setCustomCursorActive(false);
+    document.removeEventListener('mousemove', onCursorMove);
+  }
+
+  customCursorMq.addEventListener('change', () => {
+    if (customCursorMq.matches) startCustomCursor();
+    else stopCustomCursor();
   });
+
+  if (customCursorMq.matches) startCustomCursor();
+  else stopCustomCursor();
 
   const backToTop = document.getElementById('backToTop');
   window.addEventListener('scroll', () => {
@@ -670,10 +727,7 @@
   }
 
   function bindHoverTargets(root) {
-    root.querySelectorAll('a,button,.project-card,.cert-card,.gallery-view,.service-item,.contact-channel-card,.social-card,.media-modal__close,.back-to-top').forEach(el => {
-      el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1.8)'; follower.style.opacity = '0.8'; });
-      el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; follower.style.opacity = '0.5'; });
-    });
+    bindCustomCursorHover(root);
   }
 
   function closeMediaModal() {
